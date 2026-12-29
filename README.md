@@ -65,3 +65,27 @@ Parent of ElectronicItem: Product
 * The `private` modifier restricts a property so that it can only be accessed inside the class where it is declared, while `readonly` allows a property to be initialized once and prevents it from being modified afterward (it can only be viewed). Combining `readonly` with `public` allows other classes and files to read the property without being able to change it.
 * `$studentId` is declared `public readonly` because other classes and files need to read the student's ID directly, but it must never be modified after the record is created.
 * `$scores` is declared `private` because outside classes should not be able to access or modify it directly; all changes and reads must go through the class's methods so validation rules are always enforced.
+
+## Question 3: Polymorphism (`Checkout Payment Methods`)
+
+### How to Run
+```bash
+cd ../q3-polymorphism
+php index.php
+```
+
+### Program Output
+```text
+Amount: GHS 200.00 | Method: Mobile Money (MTN) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 9012 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Invalid MoMo error: Phone number is not 10 digits starting with 0.
+```
+
+### Explanation
+
+* The `checkout()` function accepts a `PaymentMethod` interface type, so it relies on the contract guaranteeing that every object passed in implements `getName()` and `getFee()`. At runtime, PHP uses polymorphism (dynamic dispatch) to execute the version of those methods belonging to the specific object passed in, producing different names and fees without changing `checkout()` or checking the object's class.
+* To support a new payment type such as a gift voucher, you would only need to add a new class (for example, `GiftVoucher`) that implements `PaymentMethod` and defines its own `getName()` and `getFee()` methods, then pass an instance of it into your test array.
+* You would not need to change `PaymentMethod`, `checkout()`, or any of the existing payment method classes (`MobileMoney`, `CardPayment`, `CashPayment`, `BankTransfer`).
