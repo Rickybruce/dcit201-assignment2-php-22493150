@@ -2,7 +2,7 @@
 
 **Name:** Ricky Bruce Amissah  
 **Student ID:** 22493150  
-**Repository:** https://github.com/Rickybruce/dcit201-assignment1-php-22493150
+**Repository:** https://github.com/Rickybruce/dcit201-assignment2-php-22493150
 
 ## Question 1: Encapsulation (`StudentRecord`)
 
@@ -133,3 +133,6 @@ Explanation
 * The `Exportable` interface defines the public contract (`export()` and `getFileExtension()`) that functions like `saveReport()` depend on, regardless of class hierarchy.
 * The `ReportExporter` abstract class provides shared state (`$title` and `$date`), the shared `final export()` template method, and `formatFooter()`, while leaving format-specific steps to subclasses.
 * The `Timestampable` trait provides reusable timestamping logic (`stamp()`) that can be mixed into `ReportExporter` (or other unrelated classes) without using up inheritance.
+## AI Tool Usage Statement
+
+I used an AI assistant (Gemini) to explain OOP concepts (such as `readonly`, `final`, backed enums, interfaces, traits, and abstract classes), interpret PHP error messages, review code I wrote for bugs and assignment compliance, and help polish the wording and Markdown formatting of this `README.md`.
