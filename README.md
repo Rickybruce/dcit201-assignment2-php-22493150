@@ -89,3 +89,47 @@ Invalid MoMo error: Phone number is not 10 digits starting with 0.
 * The `checkout()` function accepts a `PaymentMethod` interface type, so it relies on the contract guaranteeing that every object passed in implements `getName()` and `getFee()`. At runtime, PHP uses polymorphism (dynamic dispatch) to execute the version of those methods belonging to the specific object passed in, producing different names and fees without changing `checkout()` or checking the object's class.
 * To support a new payment type such as a gift voucher, you would only need to add a new class (for example, `GiftVoucher`) that implements `PaymentMethod` and defines its own `getName()` and `getFee()` methods, then pass an instance of it into your test array.
 * You would not need to change `PaymentMethod`, `checkout()`, or any of the existing payment method classes (`MobileMoney`, `CardPayment`, `CashPayment`, `BankTransfer`).
+
+## Question 4: Abstraction (`Report Exporters`)
+
+### How to Run
+```bash
+cd ../q4-abstraction
+php index.php
+```
+
+### Program Output
+```text
+### Program Output
+```text
+--- CSV Export ---
+Student ID,Name,Score,Grade
+22493150,Ricky Bruce Amissah,89,A
+22493151,Ama Mensah,76,B+
+22493152,Kofi Antwi,64,C
+Total records: 3 | Generated on 2026-12-29
+
+--- Markdown Export ---
+# DCIT 201 Lab Scores
+
+| Student ID | Name | Score | Grade |
+| --- | --- | --- | --- |
+| 22493150 | Ricky Bruce Amissah | 89 | A |
+| 22493151 | Ama Mensah | 76 | B+ |
+| 22493152 | Kofi Antwi | 64 | C |
+
+*Total records: 3 | Generated on 2026-12-29*
+
+Saved CSV report to: output/lab_scores.csv
+Saved Markdown report to: output/lab_scores.md
+
+Abstract class error: Cannot instantiate abstract class ReportExporter
+```
+
+
+Explanation
+
+* `export()` is marked `final` in `ReportExporter` to enforce a single, consistent export workflow (building the header from the first row's keys, formatting each row, and appending the footer) so subclasses cannot alter or skip those steps. `formatHeader()` and `formatRow()` are `abstract` because each output format (CSV vs. Markdown) formats columns and rows differently, forcing every concrete subclass to provide its own implementation.
+* The `Exportable` interface defines the public contract (`export()` and `getFileExtension()`) that functions like `saveReport()` depend on, regardless of class hierarchy.
+* The `ReportExporter` abstract class provides shared state (`$title` and `$date`), the shared `final export()` template method, and `formatFooter()`, while leaving format-specific steps to subclasses.
+* The `Timestampable` trait provides reusable timestamping logic (`stamp()`) that can be mixed into `ReportExporter` (or other unrelated classes) without using up inheritance.
